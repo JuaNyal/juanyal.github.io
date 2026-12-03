@@ -1,0 +1,121 @@
+{
+  "experiments": [
+    {
+      "id": "window-length",
+      "stage": "Stage 3.3",
+      "title": "Two-second EEG windows",
+      "cohort": "Four complete recordings from chb02 and chb08 · 2 seizures",
+      "summary": "Compared 4-second and 2-second windows with the same 1-second hop, adaptive 3-of-5 voting, and strict event scoring. Each run used a chb01_01 reference extracted at its own window length. The 9-second chb02_19 seizure yielded zero positive votes from windows entirely inside the annotation with either window length.",
+      "decision": "Keep four-second windows as the control. Shorter windows reduced false alarms and delayed the combined detector's only detection, on chb08_05, by 35 seconds.",
+      "metrics": [
+        {"mode": "Waveform only", "detected": "0/2 → 0/2", "alarms": "67 → 59", "rate": "17.04 → 15.00", "delay": "—"},
+        {"mode": "Channel-supported combined", "detected": "1/2 → 1/2", "alarms": "74 → 68", "rate": "18.82 → 17.29", "delay": "16 → 51 s"}
+      ],
+      "artifact": {
+        "image": "assets/window-length.png",
+        "alt": "Timeline of positive and negative window votes around the chb02_19 seizure, plus pooled false alarm rates and detection delays at each window length",
+        "caption": "Each dot marks the end of a window. A filled dot is a candidate vote, a hollow dot is a usable window without a vote, and a triangle marks a new alarm. The shaded region marks the annotation.",
+        "csv": "assets/window-length.csv"
+      }
+    },
+    {
+      "id": "missed-event-audit",
+      "stage": "Stage 3.3",
+      "title": "Why the frozen detector missed two seizures",
+      "cohort": "chb02_19 and chb08_05 · one annotated seizure each",
+      "summary": "On chb02_19, the detector issued an alarm six seconds before onset. The associated episode's last positive four-second window ended at onset. On chb08_05, the peak waveform line-length score fell from 2.474 under the fixed reference to 1.974 under the adaptive reference. The waveform gate required 2.0. The combined detector's spectral pathway supplied enough votes for an alarm.",
+      "decision": "Use the saved traces to test window length and adaptive normalization separately against the frozen configuration.",
+      "metrics": [
+        {"mode": "chb02_19 · adaptive combined", "detected": "0/1", "alarms": "25", "rate": "25.15", "delay": "—"},
+        {"mode": "chb08_05 · adaptive waveform only", "detected": "0/1", "alarms": "28", "rate": "29.67", "delay": "—"},
+        {"mode": "chb08_05 · adaptive combined", "detected": "1/1", "alarms": "29", "rate": "30.73", "delay": "16 s"}
+      ],
+      "artifact": {
+        "image": "assets/missed-event-audit.png",
+        "alt": "MATLAB audit plot of the early alarm on chb02_19 and fixed versus adaptive line-length evidence on chb08_05",
+        "caption": "The short seizure lacked positive evidence inside the annotation. The other miss followed an adaptive line-length score below the waveform gate.",
+        "csv": "assets/missed-event-audit.csv"
+      }
+    },
+    {
+      "id": "frozen-verification",
+      "stage": "Stage 3.2",
+      "title": "Frozen comparison on new patients",
+      "cohort": "chb02_18, chb02_19, chb08_04, chb08_05 · 2 seizures · 3.93 eligible hours",
+      "summary": "Tested waveform-only and channel-supported combined detection on four full recordings from two patients the project had not used for development. Both used the chb01_01 reference, four-second windows, adaptive 3-of-5, a 15-second post-alarm freeze, and 300 eligible windows before adaptation.",
+      "decision": "The combined detector caught one additional seizure and produced seven additional false alarms. This four-recording comparison became the control for subsequent experiments on the same files.",
+      "metrics": [
+        {"mode": "Waveform only", "detected": "0/2", "alarms": "67", "rate": "17.04", "delay": "—"},
+        {"mode": "Channel-supported combined", "detected": "1/2", "alarms": "74", "rate": "18.82", "delay": "16 s"}
+      ]
+    },
+    {
+      "id": "earlier-adaptation",
+      "stage": "Stage 3.2",
+      "title": "Minimum adaptation history of 100 windows",
+      "cohort": "Six full recordings from chb03 and chb05 · 2 seizures · 5.94 eligible hours",
+      "summary": "Tested 100 instead of 300 eligible windows against the same 15-second freeze control used for the channel-support trial. Both adaptive modes recorded more false alarms in the six-file pilot. The three-file chb01 development cohort had unchanged counts.",
+      "decision": "Keep the 300-window minimum. The earlier update increased pilot false alarms with the same two detected seizures per mode.",
+      "metrics": [
+        {"mode": "Waveform only", "detected": "2/2 → 2/2", "alarms": "77 → 78", "rate": "12.97 → 13.14", "delay": "15 s held, 9 → 10 s"},
+        {"mode": "Combined with original support rule", "detected": "2/2 → 2/2", "alarms": "112 → 115", "rate": "18.87 → 19.38", "delay": "15 s held, 9 → 10 s"}
+      ]
+    },
+    {
+      "id": "spectral-channel-support",
+      "stage": "Stage 3.2",
+      "title": "Channel support for spectral votes",
+      "cohort": "Three chb01 development files and six chb03/chb05 pilot files · 4 seizures total",
+      "summary": "Removed the strong-entropy exception so spectral votes in the combined detector required channel corroboration. The original exception explained 21 spectral-triggered alarms in chb03_06. The combined detector's false alarms fell in both cohorts. Waveform-only and stricter combined each finished with 88 false alarms and detected all four seizures across the nine recordings.",
+      "decision": "Carry forward the stricter combined rule for the frozen comparison alongside waveform-only.",
+      "metrics": [
+        {"mode": "Combined · six-file pilot", "detected": "2/2 → 2/2", "alarms": "112 → 77", "rate": "18.87 → 12.97", "delay": "15 s, 9 s in both runs"},
+        {"mode": "Combined · three chb01 files", "detected": "2/2 → 2/2", "alarms": "12 → 11", "rate": "4.04 → 3.70", "delay": "11 s, 6 s in both runs"}
+      ],
+      "artifact": {
+        "image": "assets/kaizen-comparisons.png",
+        "alt": "MATLAB comparison of six-file pilot false-alarm rates for the 15-second freeze control, required channel support, and 100 eligible windows",
+        "caption": "Each experiment changes one setting against the same 15-second freeze control. The 100-window experiment and channel-support test are independent comparisons.",
+        "csv": "assets/kaizen-comparisons.csv"
+      }
+    },
+    {
+      "id": "post-alarm-freeze",
+      "stage": "Stage 3.2",
+      "title": "Post-alarm baseline freeze of 15 seconds",
+      "cohort": "Six full recordings from chb03 and chb05 · 2 seizures · 5.94 eligible hours",
+      "summary": "Shortened the adaptation pause after alarms from 60 to 15 seconds. On chb05_05, the reference had 646 adaptive-active windows, up from zero, and both modes produced 58 false alarms, down from 61. The three-file chb01 cohort also had one fewer false alarm per mode.",
+      "decision": "Use the 15-second freeze in later controls. The two pilot seizure delays stayed at 15 and 9 seconds in both modes.",
+      "metrics": [
+        {"mode": "Waveform only", "detected": "2/2 → 2/2", "alarms": "80 → 77", "rate": "13.48 → 12.97", "delay": "15 s, 9 s in both runs"},
+        {"mode": "Combined with original support rule", "detected": "2/2 → 2/2", "alarms": "115 → 112", "rate": "19.38 → 18.87", "delay": "15 s, 9 s in both runs"}
+      ]
+    },
+    {
+      "id": "wider-baseline",
+      "stage": "Stage 3.2",
+      "title": "Wider baseline with the existing rules",
+      "cohort": "chb03_04 through _06 and chb05_05 through _07 · 2 seizures · 5.94 eligible hours",
+      "summary": "Kept chb01_01 as the normalization reference and ran the detector on six complete recordings. Both adaptive 3-of-5 modes detected both seizures. The audit found two different alarm sources, persistent waveform activity on chb05_05 and spectral votes without corroboration on chb03_06.",
+      "decision": "Prioritize waveform baseline adaptation first, then test the spectral channel-support exception. Continue with waveform-only and combined modes.",
+      "metrics": [
+        {"mode": "Waveform only", "detected": "2/2", "alarms": "80", "rate": "13.48", "delay": "15 s, 9 s"},
+        {"mode": "Combined with original support rule", "detected": "2/2", "alarms": "115", "rate": "19.38", "delay": "15 s, 9 s"}
+      ]
+    },
+    {
+      "id": "stage-3-1-development",
+      "stage": "Stage 3.1",
+      "title": "Rule-based detector on chb01",
+      "cohort": "chb01_01, chb01_03, chb01_04 · 2 seizures · 2.97 eligible hours",
+      "summary": "Compared fixed and adaptive references with 2-of-3 and 3-of-5 confirmation. The event state machine uses causal features and electrode-disjoint channel corroboration. All four configurations caught both seizures in this single-patient development cohort.",
+      "decision": "Carry adaptive 3-of-5 forward as the leading control. The saved MATLAB table has 51 false alarms for fixed 2-of-3, compared with 49 in the earlier roadmap infographic.",
+      "metrics": [
+        {"mode": "Fixed 2-of-3 combined", "detected": "2/2", "alarms": "51", "rate": "17.16", "delay": "10 s, 8 s"},
+        {"mode": "Fixed 3-of-5 combined", "detected": "2/2", "alarms": "32", "rate": "10.77", "delay": "11 s, 18 s"},
+        {"mode": "Adaptive 2-of-3 combined", "detected": "2/2", "alarms": "47", "rate": "15.82", "delay": "10 s, 5 s"},
+        {"mode": "Adaptive 3-of-5 combined", "detected": "2/2", "alarms": "13", "rate": "4.38", "delay": "11 s, 6 s"}
+      ]
+    }
+  ]
+}

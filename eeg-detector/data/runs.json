@@ -1,0 +1,27 @@
+{
+  "experiments": [
+    {
+      "id": "line-cap-035",
+      "stage": "Stage 3.3",
+      "date": "2026-12-03",
+      "title": "A smaller line-length adaptation cap recovered one seizure",
+      "cohort": "13 recordings across development, pilot, and verification replay",
+      "summary": "Reduced the maximum adaptive center shift for top-two line length from 0.50 to 0.35 robust standard deviations. The other features, four-second windows, thresholds, voting and strict scoring matched the archived control. Waveform-only recovered chb08_05 at 38 seconds. Neither mode caught the nine-second chb02_19 seizure.",
+      "decision": "Keep 0.50 as the default. On the four verification recordings the 0.35 trial added three false alarms in each mode. The combined detector already caught chb08_05 at 16 seconds with the control cap.",
+      "metrics": [
+        { "mode": "Verification replay · waveform only", "detected": "0/2 → 1/2", "alarms": "67 → 70", "rate": "17.04 → 17.80", "delay": "— → 38 s" },
+        { "mode": "Verification replay · combined", "detected": "1/2 → 1/2", "alarms": "74 → 77", "rate": "18.82 → 19.58", "delay": "16 → 16 s" },
+        { "mode": "Wider pilot · waveform only", "detected": "2/2 → 2/2", "alarms": "77 → 79", "rate": "12.97 → 13.31", "delay": "15 s and 9 s in both runs" },
+        { "mode": "Wider pilot · combined", "detected": "2/2 → 2/2", "alarms": "77 → 79", "rate": "12.97 → 13.31", "delay": "15 s and 9 s in both runs" },
+        { "mode": "Original development · waveform only", "detected": "2/2 → 2/2", "alarms": "11 → 11", "rate": "3.70 → 3.70", "delay": "11 s and 6 s in both runs" },
+        { "mode": "Original development · combined", "detected": "2/2 → 2/2", "alarms": "11 → 11", "rate": "3.70 → 3.70", "delay": "11 s and 6 s in both runs" }
+      ],
+      "artifact": {
+        "image": "assets/line-cap.png",
+        "alt": "Waveform line-length scores for chb08_05 and strict false-alarm rates across four verification recordings.",
+        "caption": "The 0.35 cap moved the waveform score over its threshold during chb08_05. The control and trial used the same 2.0 score threshold.",
+        "csv": "assets/line-cap.csv"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Experiment,Cohort,ControlConfiguration,EnabledPathways,GroupCount,Seizures,EligibleNonSeizureHours,UnusableWindows,DetectedControl,DetectedExperiment,FalseAlarmsControl,FalseAlarmsExperiment,FalseAlarmsPerHourControl,FalseAlarmsPerHourExperiment
+Channel support,Original chb01,B_Fixed_3of5,A,3,2,2.97138888888889,21,2,2,13,13,4.37505842759652,4.37505842759652
+Channel support,Original chb01,B_Fixed_3of5,Both,3,2,2.97138888888889,21,2,2,32,13,10.7693745910068,4.37505842759652
+Channel support,Original chb01,D_Adaptive_3of5,A,3,2,2.97138888888889,21,2,2,11,11,3.7019725156586,3.7019725156586
+Channel support,Original chb01,D_Adaptive_3of5,Both,3,2,2.97138888888889,21,2,2,12,11,4.03851547162756,3.7019725156586
+Channel support,Wider pilot,B_Fixed_3of5,A,6,2,5.93527777777778,42,2,2,80,80,13.4787288809847,13.4787288809847
+Channel support,Wider pilot,B_Fixed_3of5,Both,6,2,5.93527777777778,42,2,2,114,81,19.2071886554032,13.647212991997
+Channel support,Wider pilot,D_Adaptive_3of5,A,6,2,5.93527777777778,42,2,2,77,77,12.9732765479478,12.9732765479478
+Channel support,Wider pilot,D_Adaptive_3of5,Both,6,2,5.93527777777778,42,2,2,112,77,18.8702204333786,12.9732765479478
+Earlier adaptation,Original chb01,B_Fixed_3of5,A,3,2,2.97138888888889,21,2,2,13,13,4.37505842759652,4.37505842759652
+Earlier adaptation,Original chb01,B_Fixed_3of5,Both,3,2,2.97138888888889,21,2,2,32,32,10.7693745910068,10.7693745910068
+Earlier adaptation,Original chb01,D_Adaptive_3of5,A,3,2,2.97138888888889,21,2,2,11,11,3.7019725156586,3.7019725156586
+Earlier adaptation,Original chb01,D_Adaptive_3of5,Both,3,2,2.97138888888889,21,2,2,12,12,4.03851547162756,4.03851547162756
+Earlier adaptation,Wider pilot,B_Fixed_3of5,A,6,2,5.93527777777778,42,2,2,80,80,13.4787288809847,13.4787288809847
+Earlier adaptation,Wider pilot,B_Fixed_3of5,Both,6,2,5.93527777777778,42,2,2,114,114,19.2071886554032,19.2071886554032
+Earlier adaptation,Wider pilot,D_Adaptive_3of5,A,6,2,5.93527777777778,42,2,2,77,78,12.9732765479478,13.1417606589601
+Earlier adaptation,Wider pilot,D_Adaptive_3of5,Both,6,2,5.93527777777778,42,2,2,112,115,18.8702204333786,19.3756727664155

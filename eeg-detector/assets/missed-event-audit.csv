@@ -1,0 +1,13 @@
+FileName,Configuration,AnnotatedOnsetSec,AnnotatedEndSec,UsableWindowEndsInAnnotation,WaveformVotes,SpectralVotes,FullyInsideWaveformVotes,FullyInsideSpectralVotes,PeakLineZ,StateAtOnset,EarlyAlarmSec,EarlyLastEvidenceSec,EarlyEpisodeOverlapSec,FirstStrictAlarmSec
+chb02_19.edf,A_Fixed_2of3,3369,3378,10,1,0,0,0,2.25355835033088,2,3361,3369,0,NaN
+chb02_19.edf,B_Fixed_3of5,3369,3378,10,1,0,0,0,2.25355835033088,2,3362,3369,0,NaN
+chb02_19.edf,C_Adaptive_2of3,3369,3378,10,1,0,0,0,2.07397371423422,2,3362,3369,0,NaN
+chb02_19.edf,D_Adaptive_3of5,3369,3378,10,1,0,0,0,2.05037057292104,2,3363,3369,0,NaN
+chb02_19.edf,B_Fixed_3of5_AOnly,3369,3378,10,1,0,0,0,2.25355835033088,2,3362,3369,0,NaN
+chb02_19.edf,D_Adaptive_3of5_AOnly,3369,3378,10,1,0,0,0,2.05946773578776,2,3363,3369,0,NaN
+chb08_05.edf,A_Fixed_2of3,2856,3046,191,22,90,22,90,2.47397933108421,0,2828,2834,0,2865
+chb08_05.edf,B_Fixed_3of5,2856,3046,191,22,90,22,90,2.47397933108421,0,2829,2834,0,2872
+chb08_05.edf,C_Adaptive_2of3,2856,3046,191,0,45,0,45,1.97397933108421,0,NaN,NaN,NaN,2871
+chb08_05.edf,D_Adaptive_3of5,2856,3046,191,0,45,0,45,1.97397933108421,0,NaN,NaN,NaN,2872
+chb08_05.edf,B_Fixed_3of5_AOnly,2856,3046,191,22,0,22,0,2.47397933108421,0,2829,2834,0,2884
+chb08_05.edf,D_Adaptive_3of5_AOnly,2856,3046,191,0,0,0,0,1.97397933108421,0,NaN,NaN,NaN,NaN
