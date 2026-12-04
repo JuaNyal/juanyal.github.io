@@ -16,7 +16,7 @@ function node(tag, content, className) {
 function metricsTable(metrics) {
   const wrapper = node('div', '', 'table-wrap');
   const table = node('table');
-  table.append(node('caption', 'Arrows show control → trial. Rates are per eligible non-seizure hour.'));
+  table.append(node('caption', 'Rates are per eligible non-seizure hour. Paired values list the control first.'));
   const headings = table.createTHead().insertRow();
   for (const label of ['Mode or cohort', 'Detected', 'False alarms', 'False alarms/h', 'Delay']) {
     const head = node('th', label);
@@ -124,7 +124,7 @@ async function refresh() {
       renderLatest();
       renderLog();
     }
-    status.textContent = `${experiments.length} published experiments`;
+    status.textContent = `${experiments.length} published results`;
   } catch {
     status.textContent = experiments.length ? 'Showing results from the last successful refresh.' : 'Results could not be loaded. Refresh to retry.';
   }

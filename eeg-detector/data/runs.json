@@ -1,63 +1,101 @@
 {
-    "experiments":  [
-                        {
-                            "id":  "line-cap-035",
-                            "stage":  "Stage 3.3",
-                            "date":  "2026-12-03",
-                            "title":  "A smaller line-length adaptation cap recovered one seizure",
-                            "cohort":  "13 recordings across development, pilot, and verification replay",
-                            "summary":  "Reduced the maximum adaptive center shift for top-two line length from 0.50 to 0.35 robust standard deviations. The other features, four-second windows, thresholds, voting and strict scoring matched the archived control. Waveform-only recovered chb08_05 at 38 seconds. Neither mode caught the nine-second chb02_19 seizure.",
-                            "decision":  "Keep 0.50 as the default. The 0.35 trial added three false alarms per mode on verification and two per mode on the wider pilot, both on chb05_05. The combined detector already caught chb08_05 at 16 seconds with the control cap.",
-                            "metrics":  [
-                                            {
-                                                "mode":  "Verification replay · waveform only",
-                                                "detected":  "0/2 → 1/2",
-                                                "alarms":  "67 → 70",
-                                                "rate":  "17.04 → 17.80",
-                                                "delay":  "— → 38 s"
-                                            },
-                                            {
-                                                "mode":  "Verification replay · combined",
-                                                "detected":  "1/2 → 1/2",
-                                                "alarms":  "74 → 77",
-                                                "rate":  "18.82 → 19.58",
-                                                "delay":  "16 → 16 s"
-                                            },
-                                            {
-                                                "mode":  "Wider pilot · waveform only",
-                                                "detected":  "2/2 → 2/2",
-                                                "alarms":  "77 → 79",
-                                                "rate":  "12.97 → 13.31",
-                                                "delay":  "15 s and 9 s in both runs"
-                                            },
-                                            {
-                                                "mode":  "Wider pilot · combined",
-                                                "detected":  "2/2 → 2/2",
-                                                "alarms":  "77 → 79",
-                                                "rate":  "12.97 → 13.31",
-                                                "delay":  "15 s and 9 s in both runs"
-                                            },
-                                            {
-                                                "mode":  "Original development · waveform only",
-                                                "detected":  "2/2 → 2/2",
-                                                "alarms":  "11 → 11",
-                                                "rate":  "3.70 → 3.70",
-                                                "delay":  "11 s and 6 s in both runs"
-                                            },
-                                            {
-                                                "mode":  "Original development · combined",
-                                                "detected":  "2/2 → 2/2",
-                                                "alarms":  "11 → 11",
-                                                "rate":  "3.70 → 3.70",
-                                                "delay":  "11 s and 6 s in both runs"
-                                            }
-                                        ],
-                            "artifact":  {
-                                             "image":  "assets/line-cap.png",
-                                             "alt":  "Waveform line-length scores for chb08_05 and strict false-alarm rates across four verification recordings.",
-                                             "caption":  "The 0.35 cap moved the waveform score over its threshold during chb08_05. The control and trial used the same 2.0 score threshold.",
-                                             "csv":  "assets/line-cap.csv"
-                                         }
-                        }
-                    ]
+  "experiments": [
+    {
+      "id": "waveform-baseline-verification",
+      "stage": "Stage 3.3",
+      "date": "2026-12-03",
+      "title": "Waveform-only baseline reproduced in MATLAB",
+      "cohort": "13 full recordings across three cohorts",
+      "summary": "Replayed the frozen Path A detector with four-second windows, a one-second hop, adaptive 3-of-5 voting, the 0.50 drift cap, a 15-second post-alarm freeze, and a 300-window adaptation minimum. The chb01_01 reference and archived scores matched across all 13 recordings.",
+      "decision": "Use the verified waveform-only configuration as the working baseline. It reproduced the chb01 and wider-pilot detections and missed both seizures on the chb02/chb08 verification replay. The channel-supported combined detector remains a comparator and detected one of those two seizures.",
+      "metrics": [
+        {
+          "mode": "Original development · chb01",
+          "detected": "2/2",
+          "alarms": "11",
+          "rate": "3.70",
+          "delay": "11 s and 6 s"
+        },
+        {
+          "mode": "Wider pilot · chb03 and chb05",
+          "detected": "2/2",
+          "alarms": "77",
+          "rate": "12.97",
+          "delay": "15 s and 9 s"
+        },
+        {
+          "mode": "Verification replay · chb02 and chb08",
+          "detected": "0/2",
+          "alarms": "67",
+          "rate": "17.04",
+          "delay": "No detections"
+        }
+      ],
+      "artifact": {
+        "image": "assets/waveform-baseline.png",
+        "alt": "Three MATLAB panels show waveform scores, positive votes and temporal confirmation, and the emitted alarm on chb01_03.",
+        "caption": "Development example from chb01_03. The middle panel shows waveform votes and confirmation. The red dot in the bottom panel marks the new alarm, 11 seconds after annotated onset.",
+        "csv": "assets/waveform-baseline.csv"
+      }
+    },
+    {
+      "id": "line-cap-035",
+      "stage": "Stage 3.3",
+      "date": "2026-12-03",
+      "title": "A smaller line-length adaptation cap recovered one seizure",
+      "cohort": "13 recordings across development, pilot, and verification replay",
+      "summary": "Reduced the maximum adaptive center shift for top-two line length from 0.50 to 0.35 robust standard deviations. The other features, four-second windows, thresholds, voting and strict scoring matched the archived control. Waveform-only recovered chb08_05 at 38 seconds. Neither mode caught the nine-second chb02_19 seizure.",
+      "decision": "Keep 0.50 as the default. The 0.35 trial added three false alarms per mode on verification and two per mode on the wider pilot, both on chb05_05. The combined detector already caught chb08_05 at 16 seconds with the control cap.",
+      "metrics": [
+        {
+          "mode": "Verification replay · waveform only",
+          "detected": "0/2 → 1/2",
+          "alarms": "67 → 70",
+          "rate": "17.04 → 17.80",
+          "delay": "— → 38 s"
+        },
+        {
+          "mode": "Verification replay · combined",
+          "detected": "1/2 → 1/2",
+          "alarms": "74 → 77",
+          "rate": "18.82 → 19.58",
+          "delay": "16 → 16 s"
+        },
+        {
+          "mode": "Wider pilot · waveform only",
+          "detected": "2/2 → 2/2",
+          "alarms": "77 → 79",
+          "rate": "12.97 → 13.31",
+          "delay": "15 s and 9 s in both runs"
+        },
+        {
+          "mode": "Wider pilot · combined",
+          "detected": "2/2 → 2/2",
+          "alarms": "77 → 79",
+          "rate": "12.97 → 13.31",
+          "delay": "15 s and 9 s in both runs"
+        },
+        {
+          "mode": "Original development · waveform only",
+          "detected": "2/2 → 2/2",
+          "alarms": "11 → 11",
+          "rate": "3.70 → 3.70",
+          "delay": "11 s and 6 s in both runs"
+        },
+        {
+          "mode": "Original development · combined",
+          "detected": "2/2 → 2/2",
+          "alarms": "11 → 11",
+          "rate": "3.70 → 3.70",
+          "delay": "11 s and 6 s in both runs"
+        }
+      ],
+      "artifact": {
+        "image": "assets/line-cap.png",
+        "alt": "Waveform line-length scores for chb08_05 and strict false-alarm rates across four verification recordings.",
+        "caption": "The 0.35 cap moved the waveform score over its threshold during chb08_05. The control and trial used the same 2.0 score threshold.",
+        "csv": "assets/line-cap.csv"
+      }
+    }
+  ]
 }

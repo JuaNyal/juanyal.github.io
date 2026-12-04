@@ -1,0 +1,4 @@
+Cohort,Recordings,Seizures,Detected,FalseAlarms,EligibleNonSeizureHours,FalseAlarmsPerHour
+chb01,3,2,2,11,2.97138888888889,3.7019725156586
+pilot,6,2,2,77,5.93527777777778,12.9732765479478
+chb02-chb08 verification,4,2,0,67,3.93194444444444,17.0399152243024
