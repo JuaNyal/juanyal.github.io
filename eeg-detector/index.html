@@ -15,6 +15,7 @@
       <a class="brand" href="#overview"><span class="monogram" aria-hidden="true">EEG</span> Detector Lab</a>
       <nav aria-label="Project sections">
         <a href="#overview">Overview</a>
+        <a href="#baseline">Baseline</a>
         <a href="#experiments">Experiments</a>
         <a href="#methods">Methods</a>
       </nav>
@@ -40,6 +41,22 @@
       </div>
     </section>
 
+    <section class="block" id="baseline" aria-labelledby="baseline-heading">
+      <div class="section-head"><h2 id="baseline-heading">Current working baseline</h2></div>
+      <div class="methods-grid">
+        <article class="paper">
+          <h3>Waveform-only detector</h3>
+          <p>Path A uses causal 0.5–40 Hz filtering, four-second windows with a one-second hop, and adaptive 3-of-5 confirmation. It starts from the <code>chb01_01</code> reference, waits for 300 eligible windows, and freezes adaptation for 15 seconds after an alarm. The adaptation cap is 0.50 robust standard deviations.</p>
+          <p>The channel-supported combined detector serves as a comparator. The 0.35 cap remains an experimental setting.</p>
+        </article>
+        <article class="paper">
+          <h3>Development and verification</h3>
+          <p>On the same-patient <code>chb01</code> development recordings, both modes detected 2 of 2 seizures, with 11 false alarms (3.70 per eligible hour) and delays of 11 and 6 seconds. These results held before and after the cap trial.</p>
+          <p>On the four frozen verification recordings, waveform only detected 0 of 2 seizures and the combined detector detected 1 of 2.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="block" aria-labelledby="latest-heading">
       <div class="section-head">
         <h2 id="latest-heading">Latest experiment</h2>
@@ -62,8 +79,8 @@
     <section class="block" id="methods" aria-labelledby="methods-heading">
       <div class="section-head"><h2 id="methods-heading">Detector and scoring</h2></div>
       <div class="methods-grid">
-        <article class="paper"><h3>Signal and pathways</h3><p>A causal 0.5–40 Hz filter feeds four-second windows every second. Path A evaluates line length and amplitude. Path B checks low spectral entropy and elevated or rising delta power. The channel-supported comparison requires corroboration from electrode-disjoint channels.</p></article>
-        <article class="paper"><h3>Frozen comparison settings</h3><p>Adaptive 3-of-5 voting, a 15-second post-alarm baseline freeze, and 300 eligible windows. Normalization starts with <code>chb01_01</code>. The rolling reference uses 30 minutes of history, a 30-second lag, and a 10-second refresh. The default drift cap is 0.5 robust standard deviations.</p></article>
+        <article class="paper"><h3>Signal and pathways</h3><p>Path A evaluates line length and amplitude. Path B checks low spectral entropy and elevated or rising delta power. The channel-supported comparison requires corroboration from electrode-disjoint channels.</p></article>
+        <article class="paper"><h3>Rolling normalization</h3><p>The rolling reference uses 30 minutes of history, a 30-second lag, and a 10-second refresh.</p></article>
         <article class="paper"><h3>Strict event scoring</h3><p>A seizure counts as detected when an emitted alarm falls within its annotated interval. Delay runs from annotated onset to the first qualifying alarm. False-alarm rates divide the count of false alarms by eligible non-seizure hours.</p></article>
         <article class="paper"><h3>Evaluation boundary</h3><p><code>chb01</code> is the original development cohort. <code>chb03</code> and <code>chb05</code> supplied the wider pilot. <code>chb02</code> and <code>chb08</code> were first used for frozen verification and subsequently for diagnostic replays. Final validation needs new patients and a locked evaluation protocol.</p></article>
       </div>
@@ -81,3 +98,4 @@
   <footer><div class="wrap">EEG Detector Lab <span>Research prototype for retrospective CHB-MIT analysis</span></div></footer>
 </body>
 </html>
+
