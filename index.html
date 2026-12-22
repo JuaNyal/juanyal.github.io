@@ -391,7 +391,9 @@ h3 {
 .project-card--featured .project-story { align-self: center; }
 .project-category { color: var(--accent); margin-bottom: .55rem; }
 .project-story h3 { margin-bottom: .7rem; }
-.project-story h3 + p, .detail-copy p { color: var(--muted); }
+.project-story h3 + p, .project-result, .detail-copy p { color: var(--muted); }
+.project-result { margin-top: .75rem; }
+.project-link { min-height: 2.75rem; margin-bottom: .4rem; }
 .project-tags {
   display: flex;
   flex-wrap: wrap;
@@ -650,11 +652,13 @@ h3 {
           <p class="project-category">Signal processing</p>
           <h3>EEG seizure detection</h3>
           <p>I’m developing a MATLAB detector for the CHB-MIT scalp EEG recordings and investigating where it misses seizures, raises false alarms, or detects events late.</p>
+          <p class="project-result">The current baseline detected both seizures in the original development recordings but neither in a separate verification set, so I’m now studying the misses.</p>
           <ul class="project-tags" aria-label="Tools and status">
             <li>MATLAB</li>
             <li>CHB-MIT</li>
             <li class="project-status">Validation ongoing</li>
           </ul>
+          <a class="text-link project-link" href="/eeg-detector/">See results and experiment log <span aria-hidden="true">→</span></a>
           <details class="project-details">
             <summary aria-label="View project details for EEG seizure detection">View project details</summary>
             <div class="detail-copy">
