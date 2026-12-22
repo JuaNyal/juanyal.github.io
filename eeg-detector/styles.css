@@ -27,6 +27,7 @@ h3 { font-size: 1.23rem; }
 .monogram { padding: .33rem .5rem; border-radius: .4rem; background: #dcf1ee; color: #005d55; font: 700 .82rem/1.15 ui-monospace, monospace; }
 nav { display: flex; flex-wrap: wrap; gap: clamp(.6rem, 3vw, 1.8rem); }
 nav a { text-decoration: none; color: var(--muted); font-size: .95rem; font-weight: 650; }
+nav .portfolio-link { color: var(--teal); }
 .skip { position: absolute; left: .65rem; top: .5rem; transform: translateY(-150%); z-index: 2; background: #fff; padding: .5rem; }
 .skip:focus { transform: translateY(0); }
 .hero { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 3rem; margin-top: 1.65rem; padding: clamp(1.5rem, 5vw, 3.5rem); border-radius: 1.25rem; background: linear-gradient(118deg, #0b273d, #114b53); color: #fff; }
@@ -86,6 +87,8 @@ tbody td { white-space: nowrap; }
 .sources li + li { margin-top: .4rem; }
 footer { padding: 1.2rem 0; background: var(--navy); color: #fff; font-weight: 680; }
 footer span { margin-left: .7rem; color: #c4dde2; font-weight: 450; }
+footer p { margin-top: .4rem; }
+footer a { color: #d5f3eb; }
 @media (max-width: 48rem) {
   .hero { grid-template-columns: 1fr; gap: 1.55rem; }
   .roadmap { max-width: 28rem; }
